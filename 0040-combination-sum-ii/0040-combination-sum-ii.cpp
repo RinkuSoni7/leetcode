@@ -1,37 +1,33 @@
 class Solution {
 public:
-void solve(vector<int>& candidates, int target,int n,vector<vector<int>>&ans, vector<int>temp,int index){
+void solve(vector<int>& candidates, int target,int n,int index,vector<vector<int>>&ans,vector<int>&temp){
     if(target==0){
         ans.push_back(temp);
         return;
     }
+    if(index>=n || target<0) return;
+     temp.push_back(candidates[index]);
+    solve(candidates,target-candidates[index],n,index+1,ans,temp);
+    temp.pop_back();
 
-    if(target<0 || index>=n) return;
-
-    for(int i=index; i<n; i++){
-        if(i>index && candidates[i]==candidates[i-1]){
-            continue;
-        }
-
-        temp.push_back(candidates[i]);
-        solve(candidates,target-candidates[i],n,ans,temp,i+1);
-        temp.pop_back();
-
-
+    int idx=index+1;
+    while(idx<n && candidates[idx]==candidates[idx-1]){
+        idx++;
     }
 
-    
+    solve(candidates,target,n,idx,ans,temp);
+
+
+
+
+
 }
     vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
-        sort(candidates.begin(),candidates.end());
         int n=candidates.size();
+        sort(candidates.begin(),candidates.end());
         vector<vector<int>>ans;
         vector<int>temp;
-
-        solve(candidates,target,n,ans,temp,0);
+        solve(candidates,target,n,0,ans,temp);
         return ans;
-        
-
-        
     }
 };
