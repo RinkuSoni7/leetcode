@@ -13,7 +13,7 @@ bool allzero(vector<int>&freq1){
         int m=s2.length();
 
         vector<int>freq1(26,0);
-        // vector<int>freq2(26,0);
+       
 
         for(char &ch : s1){
             freq1[ch-'a']++;
