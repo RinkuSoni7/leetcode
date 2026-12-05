@@ -1,39 +1,37 @@
 class Solution {
 public:
-bool solve(string s, unordered_set<string>st,int idx,vector<int>&dp){
-    if(idx==s.length()) return true;
+bool solve(string s,unordered_set<string>st,int n,int idx,vector<int>&dp){
+    if(idx>=n){
+        return true;
+    }
 
     if(dp[idx]!=-1){
         return dp[idx];
     }
 
-    if(st.find(s)!=st.end()){
-        return true;
-    }
-
-
-
-    for(int i=1; i<=s.length(); i++){
+    for(int i=1; i<=n-idx; i++){
         string temp=s.substr(idx,i);
 
-        if(st.find(temp)!=st.end() && solve(s,st,idx+i,dp)){
-            return dp[idx]= true;
+        if(st.find(temp)!=st.end() && solve(s,st,n,idx+i,dp)){
+            return true;
         }
+        
     }
 
     return dp[idx]=false;
 }
     bool wordBreak(string s, vector<string>& wordDict) {
-
         unordered_set<string>st;
 
-        vector<int>dp(s.length(),-1);
+        int n=s.length();
 
-        for(string& word : wordDict){
+        for(string &word :wordDict){
             st.insert(word);
         }
 
-        return solve(s,st,0,dp);
+    vector<int>dp(n,-1);
+
+    return solve(s,st,n,0,dp);
         
     }
 };
