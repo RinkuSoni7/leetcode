@@ -1,6 +1,6 @@
 class Solution {
 public:
-bool check(string s,int i,int j){
+bool ispalindrome(string s,int i,int j){
     while(i<j){
         if(s[i]!=s[j]){
             return false;
@@ -10,13 +10,13 @@ bool check(string s,int i,int j){
     return true;
 }
     bool validPalindrome(string s) {
-        int st=0,e=s.length()-1;
+        int i=0,j=s.length()-1;
 
-        while(st<e){
-            if(s[st]!=s[e]){
-                return check(s,st+1,e) || check(s,st,e-1);
+        while(i<j){
+            if(s[i]!=s[j]){
+                return (ispalindrome(s,i+1,j) || ispalindrome(s,i,j-1));
             }
-            st++,e--;
+            i++,j--;
         }
         return true;
     }
