@@ -2,13 +2,20 @@ class Solution {
 public:
     vector<int> sortArrayByParity(vector<int>& nums) {
         int n=nums.size();
-        int j=0;
-        for(int i=0; i<n; i++){
-            if(nums[i]%2==0){
-                swap(nums[i],nums[j]);
-                j++;
-            }
+        vector<int>result(n);
+       int i=0,e=n-1;
+       for(int k : nums){
+        if(k%2==0){
+            result[i++]=k;
         }
-        return nums;
+        else if(k%2!=0){
+            result[e--]=k;
+        }
+
+       }
+
+       return result;
+       
+       
     }
 };
