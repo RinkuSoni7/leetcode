@@ -1,32 +1,26 @@
 class Solution {
 public:
+
+static bool cmp(pair<int,int>&a,pair<int,int>&b){
+    return a.second<b.second;
+}
     int eraseOverlapIntervals(vector<vector<int>>& intervals) {
-        sort(begin(intervals), end(intervals));
-        int n = intervals.size(); 
-        
-        int count = 0;
-        int i = 1;
-        vector<int> lastInterval = intervals[0];
-        while(i < n)  {
-            
-            int curr_end   = intervals[i][1];
-            int curr_start = intervals[i][0];
-            
-            int last_end = lastInterval[1];
-            
-            if(curr_start >= last_end) {
-                lastInterval = intervals[i]; //safe
-            } else if(curr_end >= last_end) {
-                count++; //Being Greedy
-            } else if(curr_end < last_end) {
-                lastInterval = intervals[i]; //Being Greedy
+        int n=intervals.size();
+        vector<pair<int,int>>v;
+        for(int i=0; i<n; i++){
+            v.push_back({intervals[i][0],intervals[i][1]});
+        }
+        sort(v.begin(),v.end(),cmp);
+        int count=1;
+        int ansfinish=v[0].second;
+        for(int i=1; i<n; i++){
+            if(v[i].first>=ansfinish){
                 count++;
+                ansfinish=v[i].second;
             }
-            
-            i++;
         }
 
-        return count;
-
+        return n-count;
+        
     }
 };
