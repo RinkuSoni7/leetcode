@@ -20,7 +20,8 @@ public:
             q.pop();
             if(temp==NULL){
                 iscomplete=false;
-            }else{
+            }
+            else{
                 if(iscomplete==false){
                     return false;
                 }
@@ -29,6 +30,7 @@ public:
 
             }
         }
+            
         return true;
     }
 };
